@@ -8,7 +8,6 @@ public class MyAccountPage extends BasePage {
 
 	public MyAccountPage(WebDriver driver) {
 		super(driver);
-		// TODO Auto-generated constructor stub
 	}
 
 	@FindBy(xpath = "//h2[text()='My Account']") // MyAccount Page heading

@@ -39,14 +39,14 @@ public class ExtentReportManager implements ITestListener {
 		/*SimpleDateFormat df=new SimpleDateFormat("yyyy.MM.dd.HH.mm.ss");
 		Date dt=new Date();
 		String currentdatetimestamp=df.format(dt);
-		*/
+		*/																																																														
 		
 		String timeStamp = new SimpleDateFormat("yyyy.MM.dd.HH.mm.ss").format(new Date());// time stamp
-		repName = "Test-Report-" + timeStamp + ".html";
+		String repName = "Test-Report-" + timeStamp + ".html";
 		sparkReporter = new ExtentSparkReporter(".\\reports\\" + repName);// specify location of the report
 
 		sparkReporter.config().setDocumentTitle("opencart Automation Report"); // Title of report
-		sparkReporter.config().setReportName("opencart Functional Testing"); // name of the report
+		sparkReporter.config().setReportName("Opencart Functional Testing"); // name of the report
 		sparkReporter.config().setTheme(Theme.DARK);
 		
 		extent = new ExtentReports();
@@ -78,7 +78,7 @@ public class ExtentReportManager implements ITestListener {
 	}
 
 	public void onTestFailure(ITestResult result) {
-		test = extent.createTest(result.getTestClass().getName());
+		test = extent.createTest(result.getTestClass().getName()); //create new entry in the report
 		test.assignCategory(result.getMethod().getGroups());
 		
 		test.log(Status.FAIL,result.getName()+" got failed");
@@ -113,7 +113,6 @@ public class ExtentReportManager implements ITestListener {
 			e.printStackTrace();
 		}
 
-		
 		/*  try {
 			  URL url = new  URL("file:///"+System.getProperty("user.dir")+"\\reports\\"+repName);
 		  

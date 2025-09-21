@@ -8,7 +8,6 @@ public class LoginPage extends BasePage {
 
 	public LoginPage(WebDriver driver) {
 		super(driver);
-		// TODO Auto-generated constructor stub
 	}
 
 	@FindBy(xpath = "//input[@id='input-email']")
@@ -20,6 +19,8 @@ public class LoginPage extends BasePage {
 	@FindBy(xpath = "//input[@value='Login']")
 	WebElement btnLogin;
 
+	
+	//Action methods
 	public void setEmail(String email) {
 		txtEmailAddress.sendKeys(email);
 	}

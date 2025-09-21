@@ -14,7 +14,7 @@ public class TC001_AccountRegistrationTest extends BaseClass {
 		logger.info("Starting test case: verify_account_registration");
 
 		try {
-			// Initialize HomePage with driver
+			//Initialize HomePage with driver
 			HomePage hp = new HomePage(driver);
 
 			// Perform actions
