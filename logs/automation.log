@@ -1,0 +1,19 @@
+01:56:41.233 [main] DEBUG org.apache.poi.openxml4j.opc.PackageRelationshipCollection - Parsing relationship: /xl/_rels/workbook.xml.rels
+01:56:41.242 [main] DEBUG org.apache.poi.openxml4j.opc.PackageRelationshipCollection - Parsing relationship: /_rels/.rels
+01:56:41.275 [main] DEBUG org.apache.poi.openxml4j.opc.PackageRelationshipCollection - Parsing relationship: /xl/_rels/workbook.xml.rels
+01:56:41.277 [main] DEBUG org.apache.poi.openxml4j.opc.PackageRelationshipCollection - Parsing relationship: /_rels/.rels
+01:56:41.313 [main] DEBUG org.apache.poi.openxml4j.opc.PackageRelationshipCollection - Parsing relationship: /xl/_rels/workbook.xml.rels
+01:56:41.317 [main] DEBUG org.apache.poi.openxml4j.opc.PackageRelationshipCollection - Parsing relationship: /_rels/.rels
+01:56:41.353 [main] INFO  testCases.TC003_LoginDDT - ***** Starting TC_003_LoginDDT ******
+01:56:47.269 [main] INFO  testCases.TC003_LoginDDT - ***** Finished TC_003_LoginDDT ******
+01:56:47.286 [main] INFO  testCases.TC003_LoginDDT - ***** Starting TC_003_LoginDDT ******
+01:57:01.374 [main] INFO  testCases.TC003_LoginDDT - ***** Finished TC_003_LoginDDT ******
+01:57:01.400 [main] INFO  testCases.TC003_LoginDDT - ***** Starting TC_003_LoginDDT ******
+01:57:01.416 [main] ERROR testCases.TC003_LoginDDT - Exception occurred: Error communicating with the remote browser. It may have died.
+Build info: version: '4.35.0', revision: '1c58e5028b'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.7'
+Driver info: org.openqa.selenium.edge.EdgeDriver
+Command: [3bf084b8206d80dfc54328edb01c2dec, findElement [using, value]]
+Capabilities {acceptInsecureCerts: false, browserName: MicrosoftEdge, browserVersion: 140.0.3485.66, fedcm:accounts: true, ms:edgeOptions: {debuggerAddress: localhost:62751}, msedge: {msedgedriverVersion: 140.0.3485.81 (5f3674d4b466..., userDataDir: C:\Users\PRANAV~1\AppData\L...}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:62751/devtoo..., se:cdpVersion: 140.0.3485.66, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 3bf084b8206d80dfc54328edb01c2dec
+01:57:01.442 [main] INFO  testCases.TC003_LoginDDT - Browser closed successfully.

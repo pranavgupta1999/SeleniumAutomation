@@ -9,64 +9,60 @@ import pageObjects.MyAccountPage;
 import testBase.BaseClass;
 import utilities.DataProviders;
 
-/*Data is valid  - login success - test pass  - logout
- 					login failed - test fail
+/* 
+Data is valid  - login success - test pass  - logout
+                 login failed - test fail
 
 Data is invalid - login success - test fail  - logout
- 					login failed - test pass
+                 login failed - test pass
 */
 
 public class TC003_LoginDDT extends BaseClass {
 
-	@Test(dataProvider = "LoginData", dataProviderClass = DataProviders.class, groups = "Datadriven") // getting data
-																										// provider from
-																										// different
-																										// class
-	public void verify_loginDDT(String email, String pwd, String exp) throws InterruptedException {
-		logger.info("***** stating TC_003_LoginDDT ******");
+    @Test(dataProvider = "LoginData", dataProviderClass = DataProviders.class, groups = "Datadriven")
+    public void verify_loginDDT(String email, String pwd, String exp) throws InterruptedException {
+        logger.info("***** Starting TC_003_LoginDDT ******");
 
-		try {
-			// HomePage
-			HomePage hp = new HomePage(driver);
-			hp.clickMyaccount();
-			hp.clickLogin();
+        try {
+            // HomePage
+            HomePage hp = new HomePage(driver);
+            hp.clickMyAccount();
+            hp.clickLogin();
 
-			// Login
-			LoginPage lp = new LoginPage(driver);
-			lp.setEmail(email);
-			lp.setPassword(pwd);
-			lp.clickLogin();
+            // Login
+            LoginPage lp = new LoginPage(driver);
+            lp.setEmail(email);
+            lp.setPassword(pwd);
+            lp.clickLogin();
 
-			// MyAccount
-			MyAccountPage macc = new MyAccountPage(driver);
-			boolean targetPage = macc.isMyAccountPageExists();
+            // MyAccount
+            MyAccountPage macc = new MyAccountPage(driver);
+            boolean targetPage = macc.isMyAccountPageExists();
 
-			if (exp.equalsIgnoreCase("Valid")) {
-				if (targetPage == true) {
-					macc.clickLogout();
-					Assert.assertTrue(true);
+            // Validation based on expected result
+            if (exp.equalsIgnoreCase("Valid")) {
+                if (targetPage) {
+                    macc.clickLogout();
+                    Assert.assertTrue(true);
+                } else {
+                    Assert.assertTrue(false);
+                }
+            } else if (exp.equalsIgnoreCase("Invalid")) {
+                if (targetPage) {
+                    macc.clickLogout();
+                    Assert.assertTrue(false);
+                } else {
+                    Assert.assertTrue(true);
+                }
+            }
 
-				} else {
-					Assert.assertTrue(false);
-				}
-			}
+        } catch (Exception e) {
+            logger.error("Exception occurred: " + e.getMessage());
+            Assert.fail();
+        }
 
-			if (exp.equalsIgnoreCase("Invalid")) {
-				if (targetPage == true) {
-					macc.clickLogout();
-					Assert.assertTrue(false);
-
-				} else {
-					Assert.assertTrue(true);
-				}
-			}
-
-		} catch (Exception e) {
-			Assert.fail();
-		}
-		Thread.sleep(3000);
-		logger.info("***** Finished TC_003_LoginDDT ******");
-
-	}
+        Thread.sleep(3000);
+        logger.info("***** Finished TC_003_LoginDDT ******");
+    }
 
 }

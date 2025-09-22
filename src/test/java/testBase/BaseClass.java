@@ -7,6 +7,7 @@ import java.sql.Date;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.Properties;
+
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -20,22 +21,24 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 
 public class BaseClass {
+
 	public static WebDriver driver;
-	public Logger logger; // create variable
+	public Logger logger; // Logger variable
 	public Properties p;
 
 	@BeforeClass(groups = { "Sanity", "Regression", "Master" })
 	@Parameters({ "os", "browser" })
 	public void setup(String os, String br) throws IOException {
-		// loading config.properties file
-		File src = new File("./src//test//resources//config.properties");
-		try {
-			FileInputStream fis = new FileInputStream(src);
+
+		// Loading config.properties file
+		File src = new File("./src/test/resources/config.properties");
+		try (FileInputStream fis = new FileInputStream(src)) {
 			p = new Properties();
 			p.load(fis);
 		} catch (Exception e) {
 			System.out.println("Exception is " + e.getMessage());
 		}
+
 		logger = LogManager.getLogger(this.getClass());
 		logger.info("Initializing WebDriver setup...");
 
@@ -52,12 +55,12 @@ public class BaseClass {
 			return;
 		}
 
-		logger.info("Chrome browser launched successfully.");
+		logger.info(br + " browser launched successfully.");
 
 		driver.manage().deleteAllCookies();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
-		String baseUrl = p.getProperty("appURL1"); // reading URL from properties file config
+		String baseUrl = p.getProperty("appURL1"); // Reading URL from properties file
 		driver.get(baseUrl);
 		logger.info("Navigated to: " + baseUrl);
 
@@ -106,6 +109,5 @@ public class BaseClass {
 		sourceFile.renameTo(targetFile);
 
 		return targetFilePath;
-
 	}
 }

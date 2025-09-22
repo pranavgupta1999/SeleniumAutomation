@@ -5,13 +5,11 @@ import org.openqa.selenium.support.PageFactory;
 
 public class BasePage {
 
-	WebDriver driver;   //Inheritance    define driver variable
-	//Initializes the WebDriver and web elements.
-	public BasePage(WebDriver driver)
-	{
-		this.driver = driver;
-		PageFactory.initElements(driver,this);
-	}
+    protected WebDriver driver;  // driver variable for inheritance
+
+    // Constructor: initializes WebDriver and PageFactory elements
+    public BasePage(WebDriver driver) {
+        this.driver = driver;
+        PageFactory.initElements(driver, this);
+    }
 }
-
-

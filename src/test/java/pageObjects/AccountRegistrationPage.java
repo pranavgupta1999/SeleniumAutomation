@@ -10,98 +10,91 @@ public class AccountRegistrationPage extends BasePage {
 		super(driver);
 	}
 
+	// WebElements
 	@FindBy(xpath = "//input[@id='input-firstname']")
-	WebElement txtFirstname;
+	private WebElement txtFirstname;
 
 	@FindBy(xpath = "//input[@id='input-lastname']")
-	WebElement txtLasttname;
+	private WebElement txtLastname;
 
 	@FindBy(xpath = "//input[@id='input-email']")
-	WebElement txtEmail;
+	private WebElement txtEmail;
 
 	@FindBy(xpath = "//input[@id='input-telephone']")
-	WebElement txtTelephone;
+	private WebElement txtTelephone;
 
 	@FindBy(xpath = "//input[@id='input-password']")
-	WebElement txtPassword;
+	private WebElement txtPassword;
 
 	@FindBy(xpath = "//input[@id='input-confirm']")
-	WebElement txtConfirmPassword;
+	private WebElement txtConfirmPassword;
 
 	@FindBy(xpath = "//input[@name='agree']")
-	WebElement chkdPolicy;
+	private WebElement chkPolicy;
 
 	@FindBy(xpath = "//input[@value='Continue']")
-	WebElement btnContinue;
+	private WebElement btnContinue;
 
 	@FindBy(xpath = "//h1[normalize-space()='Your Account Has Been Created!']")
-	WebElement msgConfirmation;
+	private WebElement msgConfirmation;
 
+	// Action Methods
 	public void setFirstName(String fname) {
 		txtFirstname.sendKeys(fname);
-
 	}
 
 	public void setLastName(String lname) {
-		txtLasttname.sendKeys(lname);
-
+		txtLastname.sendKeys(lname);
 	}
 
 	public void setEmail(String email) {
 		txtEmail.sendKeys(email);
-
 	}
 
 	public void setTelephone(String tel) {
 		txtTelephone.sendKeys(tel);
-
 	}
 
 	public void setPassword(String pwd) {
 		txtPassword.sendKeys(pwd);
-
 	}
 
 	public void setConfirmPassword(String pwd) {
 		txtConfirmPassword.sendKeys(pwd);
-
 	}
 
-	public void setPrivacyPolicy() {
-		chkdPolicy.click();
-
+	public void acceptPrivacyPolicy() {
+		chkPolicy.click();
 	}
 
 	public void clickContinue() {
-		// sol 1
+		// Solution 1: Direct click
 		btnContinue.click();
 
-		// sol 2
+		// Solution 2: Using submit()
 		// btnContinue.submit();
 
-		// sol 3
-		// Actions act=new Actions(driver);
+		// Solution 3: Using Actions class
+		// Actions act = new Actions(driver);
 		// act.moveToElement(btnContinue).click().perform();
 
-		// sol 4
-		// JavascriptExecutor js=(JavascriptExecutor)driver;
+		// Solution 4: Using JavaScriptExecutor
+		// JavascriptExecutor js = (JavascriptExecutor) driver;
 		// js.executeScript("arguments[0].click();", btnContinue);
 
-		// Sol 5
+		// Solution 5: Using Keyboard (Enter key)
 		// btnContinue.sendKeys(Keys.RETURN);
 
-		// Sol 6
+		// Solution 6: Explicit wait until clickable
 		// WebDriverWait mywait = new WebDriverWait(driver, Duration.ofSeconds(10));
 		// mywait.until(ExpectedConditions.elementToBeClickable(btnContinue)).click();
 	}
 
 	public String getConfirmationMsg() {
 		try {
-			return (msgConfirmation.getText());
+			return msgConfirmation.getText();
 		} catch (Exception e) {
-			return (e.getMessage());
-
+			return null; // safer than returning exception text
 		}
-
 	}
 }
